@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>404 — 页面不存在 | 西卡游戏</title>
+<meta name="robots" content="noindex" />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='14' fill='%230a0c10'/><text x='50' y='68' font-size='58' text-anchor='middle' fill='%235eead4' font-family='monospace'>X</text></svg>" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+    --bg: #0a0c10;
+    --bg-2: #0e1117;
+    --border: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.16);
+    --text: #e6edf3;
+    --text-2: #9aa4af;
+    --text-3: #5d6670;
+    --accent: #5eead4;
+    --display: 'Space Grotesk', system-ui, sans-serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --body: 'Inter', system-ui, sans-serif;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { height: 100%; }
+body {
+    font-family: var(--body);
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    padding: 32px 24px;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+a { text-decoration: none; color: inherit; }
+::selection { background: var(--accent); color: var(--bg); }
+
+.glow {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+        radial-gradient(ellipse 60% 40% at 50% 30%, rgba(94, 234, 212, 0.08), transparent 70%),
+        linear-gradient(to bottom, rgba(10, 12, 16, 0.4), var(--bg) 70%);
+}
+
+.wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 640px;
+    width: 100%;
+}
+
+.brand {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 48px;
+    transition: opacity 0.2s;
+}
+.brand:hover { opacity: 0.75; }
+.brand span {
+    font-family: var(--mono);
+    font-size: 0.62rem;
+    font-weight: 400;
+    letter-spacing: 0.18em;
+    color: var(--text-3);
+}
+
+.code {
+    font-family: var(--display);
+    font-size: clamp(5.5rem, 22vw, 11rem);
+    font-weight: 700;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+    margin-bottom: 20px;
+    animation: float 6s ease-in-out infinite;
+    user-select: none;
+}
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.eyebrow {
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+.eyebrow::before,
+.eyebrow::after {
+    content: '';
+    width: 24px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.desc {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-2);
+    max-width: 420px;
+    margin-bottom: 36px;
+}
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    padding: 12px 22px;
+    border-radius: 8px;
+    transition: background 0.2s, border-color 0.2s, transform 0.2s;
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+.btn-primary { background: var(--accent); color: var(--bg); }
+.btn-primary:hover { background: #7ff0dd; transform: translateY(-1px); }
+.btn-ghost {
+    background: transparent;
+    color: var(--text);
+    border: 1px solid var(--border-strong);
+}
+.btn-ghost:hover { border-color: var(--text-3); background: rgba(255, 255, 255, 0.03); }
+
+.foot {
+    position: fixed;
+    bottom: 20px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+}
+
+@media (max-width: 600px) {
+    .brand { margin-bottom: 40px; }
+    .code { margin-bottom: 16px; }
+    .desc { font-size: 0.88rem; margin-bottom: 28px; }
+    .btn { padding: 11px 18px; font-size: 0.85rem; }
+    .foot { font-size: 0.62rem; bottom: 14px; }
+}
+</style>
+</head>
+<body>
+
+<div class="glow"></div>
+
+<main class="wrap">
+    <a class="brand" href="/">西卡游戏 <span>XIKABAK</span></a>
+
+    <div class="code">404</div>
+    <div class="eyebrow">PAGE NOT FOUND</div>
+    <p class="desc">你访问的页面不存在，可能已被移动或删除。检查一下链接，或者从这里回到正轨。</p>
+
+    <div class="actions">
+        <a class="btn btn-primary" href="/">返回首页</a>
+        <a class="btn btn-ghost" href="/#blog">去博客</a>
+    </div>
+</main>
+
+<footer class="foot">© 2026 西卡游戏 · XIKABAK</footer>
+
+</body>
+</html>
